@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Sony Xperia X Performance (dora): LineageOS 22.2, kernel 4.4.
+     Based on sbot110's LineageOS 22.2 work, with fixes on branch lineage-22.2-k4.4. -->
+<manifest>
+  <remote name="henrivsl" fetch="https://github.com/HenriVSL/" />
+  <project name="android_device_sony_dora" path="device/sony/dora" remote="henrivsl" revision="a305d48d9fdc1b425bcd3377e8354b656fb2b677" upstream="lineage-22.2-k4.4" />
+  <project name="android_device_sony_tone-common" path="device/sony/tone-common" remote="henrivsl" revision="4ebd9ed5a1838c33800dd24819929cfceb329d65" upstream="lineage-22.2-k4.4" />
+  <project name="android_vendor_sony" path="vendor/sony" remote="henrivsl" revision="72d30f7f55e5c84056342abe2a3b250c153d67c2" upstream="lineage-22.2-k4.4" />
+  <project name="android_kernel_sony_msm8996" path="kernel/sony/msm8996" remote="henrivsl" revision="5145141f213b60112a9fdc8dd34f86979ad8e4dc" upstream="lineage-22.2-k4.4" />
+  <project name="android_hardware_sony_thermanager" path="hardware/sony/thermanager" remote="henrivsl" revision="a86b28d6b02b7c9c1fe6fcb901169e3040c2d6a7" upstream="lineage-22.2-k4.4" />
+</manifest>
