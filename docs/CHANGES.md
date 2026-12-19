@@ -57,8 +57,31 @@ device/sony/dora `ea93ad5`: removed vendor props that nothing reads and vendor i
 - `clearpad.kl` maps key 143 (tone-common `35cd3d9`). The touchscreen sends KEY_WAKEUP (143) on a double tap, but
   only code 531 was mapped, so Android dropped it.
 
+## LineageOS recovery
+
+tone-common `512070b`. sbot110's trees were only used with TWRP; the LineageOS recovery built from them could not be
+used:
+
+- `init.recovery.qcom.rc` creates the `/dev/block/bootdevice` link. Only the main ROM's `init.qcom.rc` made it, so
+  recovery found none of the partitions its fstab names (cache, userdata, system, oem).
+- The same file switches recovery USB to configfs (the tone kernel has no `android_usb`). Before that, adb and
+  sideload never appeared on the PC.
+- `TARGET_RECOVERY_UI_BLANK_UNBLANK_ON_INIT`: when booted with `fastboot boot`, the bootloader leaves the panel off
+  (`display_status=off`) and the screen stayed black until it was blanked and unblanked once.
+
+Still open:
+
+- Booted with `fastboot boot` from a cold start (phone powered off, then Volume Up + USB), the recovery hangs with
+  a black screen and never appears on USB. After a warm reboot into the bootloader (`adb reboot bootloader` from
+  Android, TWRP or the recovery itself) it works. Not caused by SELinux, the USB change or the microSD card (all
+  tested).
+- dora has no `misc` partition. Recovery reports "Failed to clear BCB message" and, after Format data,
+  "Data wipe failed" (memtag reset); the format itself completes. `adb reboot recovery` from Android 15 does nothing
+  because init can't write the bootloader message.
+
 ## Tested on F8131
 
 Boot and setup, display and touch, Wi-Fi, mobile data (LTE), calls (audio both ways), SMS, both cameras and flash,
-fingerprint, sensors, location, audio, GApps (MindTheGapps), SELinux enforcing, install from TWRP 3.4.0.
+fingerprint, sensors, location, audio, GApps (MindTheGapps), SELinux enforcing, install from TWRP 3.4.0, install from LineageOS recovery
+(warm-booted; Format data → ROM → MindTheGapps → boot, /data on f2fs).
 Not working: VoLTE / VoWiFi.

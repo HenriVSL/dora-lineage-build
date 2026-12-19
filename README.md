@@ -95,6 +95,10 @@ fastboot format:ext4 userdata       # first install, or when changing signing ke
 fastboot reboot
 ```
 
+To start the recovery, get into fastboot with `adb reboot bootloader` (from Android, TWRP or the recovery) and run
+`fastboot boot recovery.img`. Started from a powered-off phone (Volume Up + USB) it currently hangs with a black
+screen; see [docs/CHANGES.md](docs/CHANGES.md#lineageos-recovery).
+
 ## License
 
 The scripts and documentation in this repository are licensed under Apache-2.0. The source repositories keep their own
